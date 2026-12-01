@@ -32,7 +32,8 @@ pub fn create_swapchain(
     let swapchain_info = openxr::SwapchainCreateInfo {
         create_flags: openxr::SwapchainCreateFlags::EMPTY,
         usage_flags: openxr::SwapchainUsageFlags::COLOR_ATTACHMENT
-            | openxr::SwapchainUsageFlags::SAMPLED,
+            | openxr::SwapchainUsageFlags::SAMPLED
+            | openxr::SwapchainUsageFlags::TRANSFER_DST,
         format: vk::Format::R8G8B8A8_SRGB.as_raw() as _,
         sample_count: 1,
         width: swapchain_resolution.width,
@@ -148,7 +149,8 @@ unsafe fn create_swapchain_texture(
         dimension: TextureDimension::D2,
         format: TextureFormat::Rgba8UnormSrgb,
         // Must only contain usages the OpenXR swapchain was created with, see `create_swapchain`.
-        usage: TextureUsages::RENDER_ATTACHMENT,
+        usage: TextureUsages::RENDER_ATTACHMENT
+            | TextureUsages::COPY_DST,
         view_formats: &[],
     };
 

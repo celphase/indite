@@ -205,8 +205,8 @@ fn get_vk_physical_device(
 
     let vk_device_properties =
         unsafe { vk_instance.get_physical_device_properties(vk_physical_device) };
-    if vk_device_properties.api_version < vk_target_version {
-        bail!("vulkan physical device doesn't support version 1.2");
+    if vk_device_properties.api_version < vk::make_api_version(0, 1, 1, 0) {
+        bail!("vulkan physical device doesn't support version 1.1");
     }
 
     Ok(vk_physical_device)
